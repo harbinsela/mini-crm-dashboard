@@ -1,0 +1,110 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "test@example.com",
+      "password": "123456",
+      "name": "Test User"
+    },
+    {
+      "id": "53d3",
+      "name": "Harbin",
+      "email": "harbinsela@gmail.com",
+      "password": "harbin"
+    },
+    {
+      "email": "harbinsela123@gmail.com",
+      "password": "$2a$10$f6AgK2Lls.KQ4pV5whB3WODshvyNGRLcoA6oqFW1w5yR8xBwMAWeK",
+      "name": "Harbin",
+      "id": "la5uR14"
+    }
+  ],
+  "contacts": [
+    {
+      "id": "1",
+      "name": "Ada Lovelace",
+      "email": "ada@analytical.com",
+      "phone": "+44 123",
+      "companyId": "2",
+      "tags": [
+        "Haha"
+      ]
+    },
+    {
+      "id": "225b",
+      "name": "Tatamata",
+      "email": "babushipp2@gmail.com",
+      "phone": "072260665",
+      "companyId": "2",
+      "tags": [
+        "Haha"
+      ]
+    },
+    {
+      "id": "5cd5",
+      "name": "Harbin",
+      "email": "harbinsela@gmail.com",
+      "phone": "666",
+      "companyId": "2",
+      "tags": [
+        "Front"
+      ]
+    },
+    {
+      "name": "Harbin",
+      "email": "harbinsela@gmail.com",
+      "phone": "111",
+      "companyId": "4b28",
+      "tags": [
+        "haha"
+      ],
+      "id": "GVImMfq"
+    },
+    {
+      "name": "HarbinSee",
+      "email": "harbinsela@gmail.com",
+      "phone": "11111",
+      "companyId": "2",
+      "tags": [
+        "haha"
+      ],
+      "id": "rKBLK5c"
+    }
+  ],
+  "companies": [
+    {
+      "id": "1",
+      "name": "Analytical Engine Ltd",
+      "industry": "Tech",
+      "size": "51-200",
+      "website": "https://analytical.com"
+    },
+    {
+      "id": "2",
+      "name": "Enigma Works",
+      "industry": "Research",
+      "size": "201-500",
+      "website": "https://enigma.uk"
+    },
+    {
+      "id": "2f51",
+      "name": "Version 1.0",
+      "industry": "Tech",
+      "size": "1-1000",
+      "website": "baba.com"
+    },
+    {
+      "name": "Mousee",
+      "industry": "Tech",
+      "size": "0-500",
+      "website": "https://mouse.com",
+      "id": "4b28"
+    }
+  ],
+  "me": {
+    "id": 1,
+    "name": "Intern User",
+    "email": "intern@example.com",
+    "avatar": ""
+  }
+}
