@@ -10,6 +10,7 @@
     "mock": "node server.js"
   },
   "dependencies": {
+    "@ant-design/cssinjs": "^2.1.2",
     "@reduxjs/toolkit": "^2.9.0",
     "antd": "^5.27.5",
     "axios": "^1.12.2",

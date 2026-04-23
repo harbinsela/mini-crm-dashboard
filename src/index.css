@@ -1,73 +1,446 @@
-:root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-a {
-  font-weight: 500;
-  color: #646cff;
-  text-decoration: inherit;
-}
-a:hover {
-  color: #535bf2;
-}
-
-body {
-  margin: 0;
-  
-  min-width: 320px;
-  min-height: 100vh;
-}
-
-h1 {
-  font-size: 3.2em;
-  line-height: 1.1;
-}
-
-button {
-  border-radius: 8px;
-  border: 1px solid transparent;
-  padding: 0.6em 1.2em;
-  font-size: 1em;
-  font-weight: 500;
-  font-family: inherit;
-  background-color: #1a1a1a;
-  cursor: pointer;
-  transition: border-color 0.25s;
-}
-button:hover {
-  border-color: #646cff;
-}
-button:focus,
-button:focus-visible {
-  outline: 4px auto -webkit-focus-ring-color;
-}
-
-@media (prefers-color-scheme: light) {
-  :root {
-    color: #213547;
-    background-color: #ffffff;
-  }
-  a:hover {
-    color: #747bff;
-  }
-  button {
-    background-color: #f9f9f9;
-  }
+/* ── Reset & base ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
 }
 
 html, body, #root {
   height: 100%;
   margin: 0;
   padding: 0;
+}
+
+:root {
+  /* Core palette */
+  --crm-bg:        #0a0a0a;
+  --crm-surface:   #0f0f0f;
+  --crm-border:    #1e1e1e;
+  --crm-border-md: #2a2a2a;
+  --crm-amber:     #e8920a;
+  --crm-amber-dim: rgba(232, 146, 10, 0.12);
+  --crm-text:      #d4d4d4;
+  --crm-muted:     #555;
+  --crm-faint:     #2a2a2a;
+  --crm-mono:      "Courier New", "Lucida Console", monospace;
+  --crm-sans:      "Inter", "Helvetica Neue", sans-serif;
+
+  font-family: var(--crm-mono);
+  line-height: 1.6;
+  font-weight: 400;
+  color: var(--crm-text);
+  background-color: var(--crm-bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color-scheme: dark;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--crm-bg);
+}
+
+/* ── Typography ────────────────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--crm-mono);
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--crm-text);
+  margin: 0 0 1rem;
+}
+
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.2rem; }
+h3 { font-size: 1rem;   }
+
+p {
+  color: var(--crm-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* ── Links ─────────────────────────────────────────────────────── */
+a {
+  color: var(--crm-amber);
+  text-decoration: none;
+  font-family: var(--crm-mono);
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: opacity 0.15s;
+}
+
+a:hover {
+  opacity: 0.7;
+}
+
+/* ── Buttons (override antd defaults) ─────────────────────────── */
+button,
+.ant-btn {
+  font-family: var(--crm-mono) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  border-radius: 0 !important;
+  transition: all 0.15s ease !important;
+}
+
+.ant-btn-primary {
+  background: var(--crm-amber) !important;
+  border-color: var(--crm-amber) !important;
+  color: #000 !important;
+  box-shadow: none !important;
+}
+
+.ant-btn-primary:hover {
+  background: #f5a623 !important;
+  border-color: #f5a623 !important;
+}
+
+.ant-btn-default {
+  background: transparent !important;
+  border-color: var(--crm-border-md) !important;
+  color: var(--crm-muted) !important;
+}
+
+.ant-btn-default:hover {
+  border-color: var(--crm-amber) !important;
+  color: var(--crm-amber) !important;
+}
+
+/* ── Antd Form & Inputs ────────────────────────────────────────── */
+.ant-form-item-label > label {
+  font-family: var(--crm-mono) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  color: var(--crm-muted) !important;
+}
+
+.ant-input,
+.ant-input-password {
+  background: #111 !important;
+  border: 1px solid var(--crm-border-md) !important;
+  border-radius: 0 !important;
+  color: var(--crm-text) !important;
+  font-family: var(--crm-mono) !important;
+  font-size: 13px !important;
+  box-shadow: none !important;
+}
+
+.ant-input:focus,
+.ant-input-focused,
+.ant-input-password:focus-within {
+  border-color: var(--crm-amber) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+.ant-input::placeholder {
+  color: var(--crm-faint) !important;
+  font-size: 12px !important;
+}
+
+.ant-input-affix-wrapper {
+  background: #111 !important;
+  border: 1px solid var(--crm-border-md) !important;
+  border-radius: 0 !important;
+}
+
+.ant-input-affix-wrapper:focus-within {
+  border-color: var(--crm-amber) !important;
+  box-shadow: none !important;
+}
+
+.ant-input-affix-wrapper .ant-input {
+  border: none !important;
+}
+
+/* ── Antd Card ─────────────────────────────────────────────────── */
+.ant-card {
+  background: var(--crm-surface) !important;
+  border: 1px solid var(--crm-border) !important;
+  border-radius: 0 !important;
+  color: var(--crm-text) !important;
+}
+
+.ant-card-head {
+  background: transparent !important;
+  border-bottom: 1px solid var(--crm-border) !important;
+  font-family: var(--crm-mono) !important;
+  font-weight: 700 !important;
+  font-size: 11px !important;
+  letter-spacing: 3px !important;
+  text-transform: uppercase !important;
+  color: var(--crm-amber) !important;
+  padding: 16px 20px !important;
+  min-height: 0 !important;
+}
+
+.ant-card-body {
+  padding: 24px 20px !important;
+}
+
+/* ── Antd Alert ────────────────────────────────────────────────── */
+.ant-alert-error {
+  background: rgba(180, 30, 30, 0.1) !important;
+  border: 1px solid rgba(180, 30, 30, 0.3) !important;
+  border-radius: 0 !important;
+  font-family: var(--crm-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.5px !important;
+}
+
+.ant-alert-message {
+  color: #ef5350 !important;
+  font-family: var(--crm-mono) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+}
+
+/* ── Antd Table ────────────────────────────────────────────────── */
+.ant-table {
+  background: transparent !important;
+  font-family: var(--crm-mono) !important;
+  font-size: 12px !important;
+  color: var(--crm-text) !important;
+}
+
+.ant-table-thead > tr > th {
+  background: #111 !important;
+  border-bottom: 1px solid var(--crm-border-md) !important;
+  color: var(--crm-amber) !important;
+  font-size: 10px !important;
+  font-weight: 700 !important;
+  letter-spacing: 2px !important;
+  text-transform: uppercase !important;
+  font-family: var(--crm-mono) !important;
+  padding: 10px 16px !important;
+}
+
+.ant-table-tbody > tr > td {
+  background: transparent !important;
+  border-bottom: 1px solid var(--crm-border) !important;
+  color: var(--crm-text) !important;
+  font-family: var(--crm-mono) !important;
+  font-size: 12px !important;
+  padding: 12px 16px !important;
+}
+
+.ant-table-tbody > tr:hover > td {
+  background: rgba(232, 146, 10, 0.04) !important;
+}
+
+.ant-table-wrapper {
+  border: 1px solid var(--crm-border) !important;
+}
+
+/* ── Antd Menu (legacy fallback) ───────────────────────────────── */
+.ant-menu-dark {
+  background: transparent !important;
+}
+
+/* ── Antd Tag ──────────────────────────────────────────────────── */
+.ant-tag {
+  background: rgba(232, 146, 10, 0.08) !important;
+  border: 1px solid rgba(232, 146, 10, 0.25) !important;
+  border-radius: 0 !important;
+  color: var(--crm-amber) !important;
+  font-family: var(--crm-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+}
+
+/* ── Antd Select ───────────────────────────────────────────────── */
+.ant-select-selector {
+  background: #111 !important;
+  border: 1px solid var(--crm-border-md) !important;
+  border-radius: 0 !important;
+  color: var(--crm-text) !important;
+  font-family: var(--crm-mono) !important;
+  font-size: 13px !important;
+}
+
+.ant-select-focused .ant-select-selector {
+  border-color: var(--crm-amber) !important;
+  box-shadow: none !important;
+}
+
+.ant-select-dropdown {
+  background: #111 !important;
+  border: 1px solid var(--crm-border-md) !important;
+  border-radius: 0 !important;
+}
+
+.ant-select-item {
+  color: var(--crm-text) !important;
+  font-family: var(--crm-mono) !important;
+  font-size: 12px !important;
+}
+
+.ant-select-item-option-active,
+.ant-select-item-option-selected {
+  background: var(--crm-amber-dim) !important;
+  color: var(--crm-amber) !important;
+}
+
+/* ── Antd Modal ────────────────────────────────────────────────── */
+.ant-modal-content {
+  background: var(--crm-surface) !important;
+  border: 1px solid var(--crm-border-md) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+.ant-modal-header {
+  background: #111 !important;
+  border-bottom: 1px solid var(--crm-border-md) !important;
+  padding: 16px 24px !important;
+  border-radius: 0 !important;
+}
+
+.ant-modal-title {
+  font-family: var(--crm-mono) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 3px !important;
+  text-transform: uppercase !important;
+  color: var(--crm-amber) !important;
+}
+
+.ant-modal-body {
+  padding: 24px !important;
+}
+
+.ant-modal-footer {
+  border-top: 1px solid var(--crm-border) !important;
+  padding: 12px 24px !important;
+}
+
+/* ── Antd Pagination ───────────────────────────────────────────── */
+.ant-pagination-item {
+  background: transparent !important;
+  border: 1px solid var(--crm-border-md) !important;
+  border-radius: 0 !important;
+  font-family: var(--crm-mono) !important;
+}
+
+.ant-pagination-item a {
+  color: var(--crm-muted) !important;
+  font-size: 12px !important;
+  letter-spacing: 0 !important;
+}
+
+.ant-pagination-item-active {
+  border-color: var(--crm-amber) !important;
+  background: var(--crm-amber-dim) !important;
+}
+
+.ant-pagination-item-active a {
+  color: var(--crm-amber) !important;
+}
+
+/* ── Antd Tooltip ──────────────────────────────────────────────── */
+.ant-tooltip-inner {
+  background: #111 !important;
+  border: 1px solid var(--crm-border-md) !important;
+  border-radius: 0 !important;
+  font-family: var(--crm-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.5px !important;
+  color: var(--crm-text) !important;
+}
+
+/* ── Antd Popconfirm ───────────────────────────────────────────── */
+.ant-popover-inner {
+  background: var(--crm-surface) !important;
+  border: 1px solid var(--crm-border-md) !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+}
+
+.ant-popover-message-icon {
+  color: var(--crm-amber) !important;
+}
+
+/* ── Antd Message (toast) ──────────────────────────────────────── */
+.ant-message-notice-content {
+  background: #111 !important;
+  border: 1px solid var(--crm-border-md) !important;
+  border-radius: 0 !important;
+  font-family: var(--crm-mono) !important;
+  font-size: 11px !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+  color: var(--crm-text) !important;
+}
+
+/* ── Antd Spin ─────────────────────────────────────────────────── */
+.ant-spin-dot-item {
+  background-color: var(--crm-amber) !important;
+}
+
+/* ── Antd Form error messages ──────────────────────────────────── */
+.ant-form-item-explain-error {
+  font-family: var(--crm-mono) !important;
+  font-size: 10px !important;
+  letter-spacing: 1px !important;
+  color: #ef5350 !important;
+}
+
+/* ── Scrollbar (webkit) ────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--crm-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crm-amber);
+}
+
+/* ── Utility classes ───────────────────────────────────────────── */
+.crm-label {
+  font-family: var(--crm-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--crm-muted);
+}
+
+.crm-value {
+  font-family: var(--crm-mono);
+  font-size: 13px;
+  color: var(--crm-text);
+}
+
+.crm-amber {
+  color: var(--crm-amber);
+}
+
+.crm-section-title {
+  font-family: var(--crm-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--crm-amber);
+  border-bottom: 1px solid var(--crm-border);
+  padding-bottom: 8px;
+  margin-bottom: 20px;
 }
